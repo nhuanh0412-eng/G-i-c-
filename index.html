@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💙</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#f7d6e2;
+
+    font-family:Arial,sans-serif;
+}
+
+/* TEXT CLICK */
+
+.click-text{
+
+    position:absolute;
+
+    top:38%;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:32px;
+
+    color:#d67d95;
+
+    transition:1s;
+}
+
+/* HEART */
+
+.heart{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    font-size:70px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+    transition:1s;
+
+    animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+
+    0%,100%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+
+    50%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1.15);
+    }
+}
+
+/* LETTER */
+
+.letter{
+
+    position:absolute;
+
+    width:700px;
+    max-width:90%;
+
+    max-height:70vh;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:12px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+
+    opacity:0;
+
+    transform:
+    scale(.7)
+    translateY(40px);
+
+    transition:1s;
+
+    z-index:2;
+
+    overflow-y:auto;
+
+    scrollbar-width:none;
+}
+
+/* ẨN SCROLLBAR */
+
+.letter::-webkit-scrollbar{
+    display:none;
+}
+
+/* OPEN EFFECT */
+
+.open .letter{
+
+    opacity:1;
+
+    transform:
+    scale(1)
+    translateY(0);
+}
+
+/* HEART POSITION */
+
+.open .heart{
+
+    top:67%;
+
+    transform:
+    translate(-50%,-50%)
+    scale(.8);
+}
+
+/* HIDE CLICK TEXT */
+
+.open .click-text{
+
+    opacity:0;
+}
+
+/* TITLE */
+
+.title{
+
+    font-size:52px;
+
+    margin-bottom:20px;
+
+    color:#111;
+
+    font-family:Georgia,serif;
+}
+
+/* CONTENT */
+
+.content{
+
+    font-size:24px;
+
+    line-height:1.8;
+
+    color:#333;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .title{
+        font-size:36px;
+    }
+
+    .content{
+        font-size:18px;
+    }
+
+    .heart{
+        font-size:55px;
+    }
+
+    .click-text{
+        font-size:24px;
+    }
+
+    .letter{
+        padding:25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="click-text">
+    Click the heart!
+</div>
+
+<div class="heart" id="heart">
+    ❤️
+</div>
+
+<div class="letter">
+
+    <div class="title">
+        Gửi cô Thái Thị Thế
+    </div>
+
+    <div class="content">
+
+        Chào cô ạ, em là Nguyễn Ngọc Như Ý! lời đầu tiên em xin cảm ơn cô vì đã luôn kiên nhẫn trong việc hỗ trợ những vấn đề của trường...hì, em hay không hiểu rõ ý mà làm hấp tấp nên khiến cô phải mất thời gian nhiều. Những lúc cô lu bu công việc của trường và những bạn khác thì khi em như vậy cô vẫn kiên nhẫn hỗ trợ, em rất biết ơn và cảm thấy có lỗi vì sự hấp tấp của mình. Đối với quá trình học tập suốt năm học này em cũng vắng khá nhiều so với các bạn, cô vẫn nhẹ nhàng nhắc nhở em😔. Tại hồi hè khi em nghe cô sẽ làm giáo viên chủ nhiệm của mình trong năm học lớp 9 thì em rất sợ, tại những lần cô dạy thay vào những năm ngoái em thấy cô cũng rất khó...nên em sợ lắm, nhưng một thời gian tiếp xúc trong suốt năm học em cảm thấy cô không khó như em nghĩ😚 cô cũng rất thương học trò của mình, chỉ là theo em thấy cô sẽ khó trong việc mà trường cấm hoặc nó sẽ có thể ảnh hưởng đến chúng em. Thật sự sau một khoảng gian mới có thể hiểu được cô rất quan tâm đến học sinh của mình, không phải là vì cô khó mà do đó là trách nhiệm của một giáo viên đối với học trò của mình😓<br><br>
+        Cuối lời em chúc cô luôn mạnh khỏe và hạnh phúc bên gia đình và người thân của mình, cảm ơn cô vì đã luôn kiên nhẫn đối với những đứa học sinh như em...cũng cảm ơn cô vì đã bỏ một chút thời gian nho nhỏ ra để đọc những dòng này của em☺️ <br><br>
+                                        Người gửi: Ý Nguyễn<dr></dr>
+
+    </div>
+
+</div>
+
+<script>
+
+const heart =
+document.getElementById("heart");
+
+heart.addEventListener("click",()=>{
+
+    document.body.classList.toggle("open");
+
+});
+
+</script>
+
+</body>
+</html>
